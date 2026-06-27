@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultura y Ambiente - El Oro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        c1: '#047857', c2: '#10B981', c3: '#F59E0B', c4: '#EF4444',
+                        c5: '#2563EB', c6: '#7C3AED', c7: '#EC4899', fondo: '#F0FDF4',
+                    },
+                    fontFamily: {
+                        titulo: ['Arial Black', 'sans-serif'],
+                        texto: ['Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {background-color: #F0FDF4; background-image: radial-gradient(#BBF7D0 2px, transparent 2px); background-size: 30px 30px;}
+        .burbuja {border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; font-weight: bold; box-shadow: 0 12px 28px rgba(0,0,0,0.18); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; border: 5px solid rgba(255,255,255,0.7); position: relative; overflow: hidden;}
+        .burbuja::before {content:''; position:absolute; width:100%; height:100%; background:rgba(255,255,255,0.15); border-radius:50%; transform:scale(0); transition:0.4s;}
+        .burbuja:hover {transform: translateY(-10px) scale(1.08); box-shadow: 0 18px 35px rgba(0,0,0,0.22);}
+        .burbuja:hover::before {transform:scale(1.2);}
+        .b-xl {width: 270px; height: 270px; font-size: 1.15rem;}
+        .b-lg {width: 210px; height: 210px; font-size: 1rem;}
+        .b-md {width: 170px; height: 170px; font-size: 0.9rem;}
+        .icono {font-size: 38px; margin-bottom: 6px; background: rgba(255,255,255,0.2); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);}
+        .cuadro-info {display: none; background: white; border-radius: 28px; padding: 24px; margin: 22px auto; max-width: 700px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-left: 7px solid; position: relative; overflow: hidden; animation: aparecer 0.6s ease-out;}
+        .cuadro-info::after {content:''; position:absolute; top:0; right:0; width:100px; height:100px; background:radial-gradient(circle, rgba(255,255,255,0.4), transparent 70%); border-radius:50%; transform:translate(30%, -30%);}
+        @keyframes aparecer {from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);}}
+        .tit-seccion {text-align:center; font-size:1.8rem; font-weight:bold; margin:3rem 0 1.5rem; color:#065F46; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);}
+    </style>
+</head>
+<body class="font-texto">
+    <div class="container mx-auto px-4 py-12">
+        <div class="flex justify-center mb-16">
+            <div class="burbuja b-xl bg-gradient-to-br from-c1 via-c2 to-green-400 shadow-2xl">
+                <div class="icono">🌍</div>
+                AGRICULTURA Y MEDIO AMBIENTE
+                <span class="text-sm font-normal mt-2 px-3">Provincia de El Oro • Machala: Capital Mundial del Banano</span>
+            </div>
+        </div>
+        <h2 class="tit-seccion"><i class="fa-solid fa-book-open"></i> Contexto General</h2>
+        <div class="flex flex-wrap justify-center gap-8 mb-10">
+            <div class="burbuja b-lg bg-gradient-to-br from-c5 to-blue-500" onclick="mostrar('bloque-contexto')">
+                <div class="icono"><i class="fa-solid fa-map-location-dot"></i></div>
+                UBICACIÓN E IMPORTANCIA
+            </div>
+        </div>
+        <div id="bloque-contexto" class="cuadro-info border-c5">
+            <h3 class="text-lg font-bold text-c5 mb-3">¿Por qué es vital nuestra zona?</h3>
+            <p class="mb-2">Ecuador es uno de los países con mayor diversidad biológica del mundo entero. Su ubicación sobre la línea equinoccial nos da un clima privilegiado donde casi todo puede crecer. La agricultura alimenta y da trabajo a más de un tercio de la población nacional.</p>
+            <p>En la Provincia de El Oro nos encontramos en una zona estratégica: somos líderes absolutos en la exportación de banano de alta calidad, producimos cacao fino de aroma reconocido mundialmente, café, palma aceitera, arroz y una gran variedad de frutas tropicales. Machala es el corazón de esta producción, pero todo esto depende de la salud de nuestra tierra, agua y bosques.</p>
+        </div>
+
+        <h2 class="tit-seccion"><i class="fa-solid fa-triangle-exclamation"></i> Problemas Principales</h2>
+        <div class="flex flex-wrap justify-center gap-6 mb-10">
+            <div class="burbuja b-md bg-gradient-to-br from-c4 to-red-500" onclick="mostrar('prob-suelo')">
+                <div class="icono">🏜️</div>
+                SUELO AGOTADO
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-c6 to-purple-500" onclick="mostrar('prob-quim')">
+                <div class="icono">☠️</div>
+                CONTAMINACIÓN QUÍMICA
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-c3 to-amber-500" onclick="mostrar('prob-agua')">
+                <div class="icono">💧</div>
+                CRISIS DEL AGUA
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-c7 to-pink-500" onclick="mostrar('prob-bio')">
+                <div class="icono">🦋</div>
+                SIN VIDA NATURAL
+            </div>
+        </div>
+        <div id="prob-suelo" class="cuadro-info border-c4">
+            <strong>🏜️ Degradación de Suelos:</strong> Estudios oficiales indican que el 46 % de las tierras agrícolas ecuatorianas están dañadas. En El Oro, al cultivar solo banano año tras año sin descanso ni abono natural, hemos quitado todos los minerales. La tierra se vuelve polvo seco o la lluvia fuerte se la lleva hacia los ríos, dejando solo roca estéril.
+        </div>
+        <div id="prob-quim" class="cuadro-info border-c6">
+            <strong>☠️ Uso de Agroquímicos:</strong> Se aplican grandes cantidades de venenos para matar plagas o hierbas. Estas sustancias no desaparecen: se quedan adheridas en la tierra, se filtran hasta el agua subterránea que bebemos, llegan a ríos y esteros matando peces, y causan enfermedades graves en las personas que trabajan aplicándolos.
+        </div>
+        <div id="prob-agua" class="cuadro-info border-c3">
+            <strong>💧 Desperdicio y Escasez:</strong> La agricultura consume el 72 % del agua dulce disponible, pero se desperdicia más de la mitad al usar sistemas antiguos que inundan todo el campo. Además, al cortar árboles en las orillas, el agua corre rápido al mar en lugar de guardarse en la tierra para la época seca.
+        </div>
+        <div id="prob-bio" class="cuadro-info border-c7">
+            <strong>🦋 Pérdida de Biodiversidad:</strong> Al transformar bosques o manglares en grandes extensiones de un solo cultivo, desaparecen aves, abejas que polinizan, microorganismos buenos y animales que mantenían el equilibrio. Sin esta variedad natural, cualquier plaga nueva puede destruir toda la producción muy rápido.
+        </div>
+
+        <h2 class="tit-seccion"><i class="fa-solid fa-question-circle"></i> ¿Qué lo provoca?</h2>
+        <div class="flex flex-wrap justify-center gap-8 my-12">
+            <div class="burbuja b-lg bg-gradient-to-br from-amber-600 to-c3" onclick="mostrar('bloque-causas')">
+                <div class="icono"><i class="fa-solid fa-magnifying-glass"></i></div>
+                CAUSAS DEL PROBLEMA
+            </div>
+        </div>
+        <div id="bloque-causas" class="cuadro-info border-amber-600">
+            <div class="grid md:grid-cols-2 gap-5">
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-200">
+                    <h4 class="font-bold text-amber-700 mb-2"><i class="fa-solid fa-coins"></i> Factores Económicos</h4>
+                    <ul class="list-disc pl-5 text-sm space-y-1">
+                        <li>Búsqueda de ganancias inmediatas sin calcular daños a futuro.</li>
+                        <li>Precios bajos que obligan a producir más volumen para ganar lo mismo.</li>
+                        <li>Dependencia total de empresas que venden químicos costosos.</li>
+                        <li>Falta de apoyo para proteger bosques o fuentes de agua.</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-xl border border-blue-200">
+                    <h4 class="font-bold text-blue-700 mb-2"><i class="fa-solid fa-users"></i> Factores Sociales</h4>
+                    <ul class="list-disc pl-5 text-sm space-y-1">
+                        <li>Pérdida de sabiduría antigua que cuidaba la tierra hace décadas.</li>
+                        <li>Poca capacitación técnica adaptada a nuestra realidad local.</li>
+                        <li>Desconocimiento sobre el daño real de estas sustancias peligrosas.</li>
+                        <li>Crecimiento de población que exige ampliar la frontera agrícola.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="tit-seccion"><i class="fa-solid fa-chart-line"></i> Consecuencias</h2>
+        <div class="flex flex-wrap justify-center gap-8 my-12">
+            <div class="burbuja b-lg bg-gradient-to-br from-gray-700 to-gray-500" onclick="mostrar('bloque-consec')">
+                <div class="icono"><i class="fa-solid fa-exclamation-triangle"></i></div>
+                EL FUTURO SI NO CAMBIAMOS
+            </div>
+        </div>
+        <div id="bloque-consec" class="cuadro-info border-gray-600">
+            <p class="mb-2">🔸 <strong>Seguridad Alimentaria:</strong> Si la tierra pierde su capacidad, no habrá comida ni ingresos. Al depender casi solo de productos de exportación, cualquier fallo nos afecta gravemente.</p>
+            <p class="mb-2">🔸 <strong>Salud de la Población:</strong> La exposición continua a químicos aumenta alergias, problemas respiratorios y enfermedades graves como el cáncer en zonas cercanas a cultivos.</p>
+            <p>🔸 <strong>Vulnerabilidad Climática:</strong> Suelos débiles sin árboles no resisten tormentas ni sequías largas. El cambio climático nos golpea con más fuerza porque hemos quitado nuestra defensa natural.</p>
+        </div>
+        <h2 class="tit-seccion"><i class="fa-solid fa-location-dot"></i> Realidad Local</h2>
+        <div class="flex flex-wrap justify-center gap-8 my-12">
+            <div class="burbuja b-lg bg-gradient-to-br from-teal-700 to-c2" onclick="mostrar('bloque-local')">
+                <div class="icono"><i class="fa-solid fa-city"></i></div>
+                MACHALA Y EL ORO HOY
+            </div>
+        </div>
+        <div id="bloque-local" class="cuadro-info border-teal-600">
+            <p class="mb-2">En nuestra provincia hemos perdido más del 60 % de los manglares que protegían la costa contra marejadas y huracanes. También desaparecieron gran parte de los bosques secos que regulaban el clima local. El uso de plaguicidas en bananeras es muy alto y se detectan residuos peligrosos en ríos cercanos.</p>
+            <p>El Fenómeno de El Niño trae lluvias que inundan todo o largas sequías porque ya no hay árboles que guarden el agua. Las soluciones deben pensarse aquí, adaptadas a nuestra tierra, no copiadas de países con clima muy distinto al nuestro.</p>
+        </div>
+
+        <h2 class="tit-seccion"><i class="fa-solid fa-lightbulb"></i> Soluciones Prácticas</h2>
+        <div class="flex flex-wrap justify-center gap-6 my-12">
+            <div class="burbuja b-md bg-gradient-to-br from-lime-500 to-green-400" onclick="mostrar('sol-suelo')">
+                <div class="icono">🌱</div>
+                RECUPERAR TIERRA
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-sky-500 to-blue-400" onclick="mostrar('sol-agua')">
+                <div class="icono">💦</div>
+                AHORRAR AGUA
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-emerald-600 to-green-500" onclick="mostrar('sol-bio')">
+                <div class="icono">🌳</div>
+                PLANTAR VIDA
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-rose-500 to-pink-400" onclick="mostrar('sol-acciones')">
+                <div class="icono">📝</div>
+                ACCIONES CLAVE
+            </div>
+        </div>
+        <div id="sol-suelo" class="cuadro-info border-lime-500">
+            <strong>🌱 Cuidado del Suelo:</strong> Fabricar abono gratuito con restos de cosechas y estiércol. Sembrar frijol o maní entre cultivos para devolver nutrientes. Nunca dejar la tierra desnuda al sol. Hacer terrazas en laderas para evitar que se vaya el suelo. Rotar lo que se siembra cada año.
+        </div>
+        <div id="sol-agua" class="cuadro-info border-sky-500">
+            <strong>💦 Uso Inteligente del Agua:</strong> Cambiar a riego por goteo que ahorra hasta 60 %. Hacer zanjas curvas para atrapar lluvia. Proteger ríos con árboles nativos. Guardar agua en tanques sencillos para época seca. Limpiar canales de forma comunitaria.
+        </div>
+        <div id="sol-bio" class="cuadro-info border-emerald-600">
+            <strong>🌿 Biodiversidad:</strong> Dejar árboles alrededor de fincas. Usar insectos buenos o plantas que alejen plagas en lugar de veneno. Guardar semillas criollas resistentes. Recuperar y reforestar zonas de manglar y bosque seco.
+        </div>
+        <div id="sol-acciones" class="cuadro-info border-rose-500">
+            <strong>📝 Todos podemos ayudar:</strong> Educar desde la escuela. Apoyar a agricultores que cambian sus métodos. Crear leyes que protejan fuentes de agua. Comprar productos que se hicieron sin dañar el ambiente.
+        </div>
+
+        <div class="mt-16 mb-10 text-center">
+            <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-dashed border-c2 max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold text-c1 mb-3">CONCLUSIÓN FINAL</h3>
+                <p class="text-lg leading-relaxed">La agricultura alimenta al mundo, pero debe cambiar para no destruir lo que nos da vida. En El Oro tenemos la tierra fértil y el clima perfecto, ahora falta la decisión de cuidarla. Producir y proteger es posible, más barato y asegura nuestro futuro.</p>
+                <p class="font-bold text-xl text-c2 mt-3">¡Cuidar la tierra es cuidar nuestra propia vida!</p>
+            </div>
+        </div>
+
+        <footer class="text-center text-gray-700 py-5 text-sm">
+            <p>Proyecto Educativo Ambiental • Machala, Provincia de El Oro, Ecuador</p>
+        </footer>
+    </div>
+
+    <script>
+        function mostrar(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
+        <div class="divider"></div>
+        <h2 class="tit-seccion"><i class="fa-solid fa-chart-pie"></i> Datos y Estadísticas Locales</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5 max-w-3xl mx-auto mb-12">
+            <div class="bg-white rounded-3xl p-5 text-center shadow-lg border-t-4 border-c1 transform hover:-translate-y-2 transition-all duration-300">
+                <p class="text-4xl font-bold text-c1">46%</p>
+                <p class="text-sm text-gray-600 mt-1">Tierras agotadas</p>
+            </div>
+            <div class="bg-white rounded-3xl p-5 text-center shadow-lg border-t-4 border-c3 transform hover:-translate-y-2 transition-all duration-300">
+                <p class="text-4xl font-bold text-c3">72%</p>
+                <p class="text-sm text-gray-600 mt-1">Agua usada en campo</p>
+            </div>
+            <div class="bg-white rounded-3xl p-5 text-center shadow-lg border-t-4 border-c4 transform hover:-translate-y-2 transition-all duration-300">
+                <p class="text-4xl font-bold text-c4">60%</p>
+                <p class="text-sm text-gray-600 mt-1">Manglares perdidos</p>
+            </div>
+            <div class="bg-white rounded-3xl p-5 text-center shadow-lg border-t-4 border-c5 transform hover:-translate-y-2 transition-all duration-300">
+                <p class="text-4xl font-bold text-c5">80%</p>
+                <p class="text-sm text-gray-600 mt-1">Semillas nativas perdidas</p>
+            </div>
+        </div>
+
+        <h2 class="tit-seccion"><i class="fa-solid fa-seedling"></i> Agricultura Sostenible: El Futuro</h2>
+        <div class="flex flex-wrap justify-center gap-8 my-12">
+            <div class="burbuja b-lg bg-gradient-to-br from-green-600 to-lime-500" onclick="mostrar('agroecologia')">
+                <div class="icono"><i class="fa-solid fa-leaf"></i></div>
+                ¿QUÉ ES LA AGROECOLOGÍA?
+            </div>
+        </div>
+        <div id="agroecologia" class="cuadro-info border-green-500">
+            <p class="mb-2">Es producir alimentos cuidando la tierra, el agua y la naturaleza, sin usar venenos ni químicos dañinos. Se basa en imitar lo que ocurre en la naturaleza misma: diversidad de plantas, reciclaje de nutrientes y respeto al clima.</p>
+            <p class="mb-2">En El Oro, muchos agricultores ya están probando estos métodos y ven que aunque cuesta un poco al principio, a largo plazo es más barato, la tierra mejora, no se enferman y los productos se venden mejor por ser más sanos.</p>
+            <p>Esto no es dejar de sembrar, es sembrar mejor, protegiendo lo que nos da vida para que dure siempre.</p>
+        </div>
+
+        <h2 class="tit-seccion"><i class="fa-solid fa-graduation-cap"></i> ¿Qué podemos hacer desde la escuela?</h2>
+        <div class="flex flex-wrap justify-center gap-6 my-12">
+            <div class="burbuja b-md bg-gradient-to-br from-indigo-500 to-blue-500" onclick="mostrar('escuela1')">
+                <div class="icono">🏫</div>
+                HUERTOS ESCOLARES
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-purple-500 to-pink-500" onclick="mostrar('escuela2')">
+                <div class="icono">♻️</div>
+                CUIDADO DE RESIDUOS
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-amber-500 to-orange-500" onclick="mostrar('escuela3')">
+                <div class="icono">💡</div>
+                DIFUNDIR IDEAS
+            </div>
+            <div class="burbuja b-md bg-gradient-to-br from-teal-500 to-cyan-500" onclick="mostrar('escuela4')">
+                <div class="icono">🤝</div>
+                UNIRNOS
+            </div>
+        </div>
+        <div id="escuela1" class="cuadro-info border-indigo-500">
+            <strong>🌱 Crear huertos:</strong> Aprender sembrar lo que comemos, hacer abono con los restos de comida de la escuela y ver cómo la naturaleza da alimentos sin necesidad de químicos costosos.
+        </div>
+        <div id="escuela2" class="cuadro-info border-purple-500">
+            <strong>🗑️ Separar basura:</strong> Lo orgánico se convierte en tierra nueva; lo plástico o vidrio se puede reutilizar. Nada debería irse a la basura si todavía sirve.
+        </div>
+        <div id="escuela3" class="cuadro-info border-amber-500">
+            <strong>📢 Ser voceros:</strong> Llevar lo aprendido a nuestras casas, enseñar a nuestros padres o abuelos nuevas formas de cuidar lo que tenemos.
+        </div>
+        <div id="escuela4" class="cuadro-info border-teal-500">
+            <strong>👥 Trabajar en equipo:</strong> Los cambios grandes empiezan con pequeñas acciones de muchas personas unidas.
+        </div>
+                <div class="divider"></div>
+        <h2 class="tit-seccion"><i class="fa-solid fa-gamepad"></i> 🎯 Juego: Verdadero o Falso</h2>
+        <p class="text-center text-gray-600 mb-8">Elige la respuesta correcta y mira lo que pasa</p>
+
+        <style>
+            @keyframes correcto {0%{transform:scale(0.8);}50%{transform:scale(1.15);}100%{transform:scale(1);}}
+            @keyframes incorrecto {0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-8px);}40%,80%{transform:translateX(8px);}}
+            .resp-correcta {animation: correcto 0.6s ease-out; background:#D1FAE5 !important; border-color:#10B981 !important; color:#065F46 !important;}
+            .resp-incorrecta {animation: incorrecto 0.5s ease-out; background:#FEE2E2 !important; border-color:#EF4444 !important; color:#991B1B !important;}
+        </style>
+
+        <div class="space-y-6 max-w-2xl mx-auto">
+            <!-- PREGUNTA 1 -->
+            <div class="bg-white rounded-3xl p-5 shadow-lg border-l-4 border-c5">
+                <p class="font-bold text-lg mb-3">1. Los químicos agrícolas desaparecen rápido y no dejan rastro.</p>
+                <div class="flex justify-center gap-4">
+                    <div class="burbuja w-20 h-20 text-sm bg-red-500" onclick="responder(this, 'falso', 'r1')">FALSO</div>
+                    <div class="burbuja w-20 h-20 text-sm bg-green-500" onclick="responder(this, 'verdadero', 'r1')">VERDADERO</div>
+                </div>
+                <div id="r1" class="cuadro-info text-center py-3 px-4 hidden"></div>
+            </div>
+
+            <!-- PREGUNTA 2 -->
+            <div class="bg-white rounded-3xl p-5 shadow-lg border-l-4 border-c2">
+                <p class="font-bold text-lg mb-3">2. Los manglares son el hogar de peces, cangrejos y protegen de inundaciones.</p>
+                <div class="flex justify-center gap-4">
+                    <div class="burbuja w-20 h-20 text-sm bg-red-500" onclick="responder(this, 'verdadero', 'r2')">FALSO</div>
+                    <div class="burbuja w-20 h-20 text-sm bg-green-500" onclick="responder(this, 'verdadero', 'r2')">VERDADERO</div>
+                </div>
+                <div id="r2" class="cuadro-info text-center py-3 px-4 hidden"></div>
+            </div>
+
+            <!-- PREGUNTA 3 -->
+            <div class="bg-white rounded-3xl p-5 shadow-lg border-l-4 border-c3">
+                <p class="font-bold text-lg mb-3">3. En El Oro se ha perdido más de la mitad de sus bosques de manglar.</p>
+                <div class="flex justify-center gap-4">
+                    <div class="burbuja w-20 h-20 text-sm bg-red-500" onclick="responder(this, 'verdadero', 'r3')">FALSO</div>
+                    <div class="burbuja w-20 h-20 text-sm bg-green-500" onclick="responder(this, 'verdadero', 'r3')">VERDADERO</div>
+                </div>
+                <div id="r3" class="cuadro-info text-center py-3 px-4 hidden"></div>
+            </div>
+
+            <!-- PREGUNTA 4 -->
+            <div class="bg-white rounded-3xl p-5 shadow-lg border-l-4 border-c6">
+                <p class="font-bold text-lg mb-3">4. El suelo es un recurso que se renueva muy rápido, en unos días.</p>
+                <div class="flex justify-center gap-4">
+                    <div class="burbuja w-20 h-20 text-sm bg-red-500" onclick="responder(this, 'falso', 'r4')">FALSO</div>
+                    <div class="burbuja w-20 h-20 text-sm bg-green-500" onclick="responder(this, 'verdadero', 'r4')">VERDADERO</div>
+                </div>
+                <div id="r4" class="cuadro-info text-center py-3 px-4 hidden"></div>
+            </div>
+
+            <!-- PREGUNTA 5 -->
+            <div class="bg-white rounded-3xl p-5 shadow-lg border-l-4 border-c7">
+                <p class="font-bold text-lg mb-3">5. Sembrar árboles alrededor de los cultivos ayuda a cuidar el agua y el clima.</p>
+                <div class="flex justify-center gap-4">
+                    <div class="burbuja w-20 h-20 text-sm bg-red-500" onclick="responder(this, 'verdadero', 'r5')">FALSO</div>
+                    <div class="burbuja w-20 h-20 text-sm bg-green-500" onclick="responder(this, 'verdadero', 'r5')">VERDADERO</div>
+                </div>
+                <div id="r5" class="cuadro-info text-center py-3 px-4 hidden"></div>
+            </div>
+        </div>
+
+        <script>
+            function responder(boton, correcto, idRespuesta) {
+                const caja = document.getElementById(idRespuesta);
+                caja.style.display = 'block';
+                let esCorrecto = boton.textContent.trim().toLowerCase() === correcto;
+                
+                if (esCorrecto) {
+                    caja.className = 'cuadro-info resp-correcta text-center py-3 px-4';
+                    caja.innerHTML = '🎉 ¡EXCELENTE! Acertaste. <br> Tienes buenos conocimientos sobre nuestra tierra.';
+                } else {
+                    caja.className = 'cuadro-info resp-incorrecta text-center py-3 px-4';
+                    caja.innerHTML = '❌ Casi fallas. <br> No te preocupes, lee bien y aprende: ' + (correcto==='verdadero'?'La afirmación es VERDADERA.':'La afirmación es FALSA.');
+                }
+            }
+        </script>
